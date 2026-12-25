@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Prominent & Interactive Constellation Mesh (Hero Background)
-   Deep Plum-Berry (#5C2234 / #6B243A) & Rose (#CB7087) on #FFF1E4
+   Refined Interactive Constellation Mesh (Hero Background)
+   Soft Dusty Rose (#CB7087 / #A8586E) — Interactive yet non-intrusive
    ========================================================================== */
 
 (function initParticles() {
@@ -17,15 +17,15 @@
   let animationFrameId = null;
   let isVisible = true;
 
-  const mouse = { x: null, y: null, radius: 210 };
+  const mouse = { x: null, y: null, radius: 175 };
 
   function createParticle(x, y) {
     return {
       x: x !== undefined ? x : Math.random() * width,
       y: y !== undefined ? y : Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: (Math.random() - 0.5) * 0.9,
-      r: Math.random() * 2 + 2.3
+      vx: (Math.random() - 0.5) * 0.72,
+      vy: (Math.random() - 0.5) * 0.72,
+      r: Math.random() * 1.2 + 1.5
     };
   }
 
@@ -39,7 +39,7 @@
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(78, Math.max(36, Math.floor((width * height) / 13500)));
+    const count = Math.min(58, Math.max(28, Math.floor((width * height) / 17500)));
     particles = Array.from({ length: count }, () => createParticle());
   }
 
@@ -51,23 +51,23 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    const maxDist = 170;
+    const maxDist = 148;
     const maxDistSq = maxDist * maxDist;
     const mouseRadiusSq = mouse.radius * mouse.radius;
 
-    // Draw interactive click ripples
+    // Soft interactive click ripples
     for (let k = ripples.length - 1; k >= 0; k--) {
       const rp = ripples[k];
-      rp.radius += 3.2;
-      rp.alpha -= 0.025;
+      rp.radius += 2.8;
+      rp.alpha -= 0.018;
       if (rp.alpha <= 0) {
         ripples.splice(k, 1);
         continue;
       }
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(142, 63, 84, ${rp.alpha})`;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(203, 112, 135, ${rp.alpha})`;
+      ctx.lineWidth = 1.4;
       ctx.stroke();
     }
 
@@ -95,19 +95,13 @@
         }
       }
 
-      // Crisp high-contrast node + halo
+      // Soft dusty-rose node (high enough contrast to notice, gentle behind text)
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(107, 36, 58, 0.9)';
+      ctx.fillStyle = 'rgba(184, 90, 114, 0.44)';
       ctx.fill();
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r + 3, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(203, 112, 135, 0.45)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      // Particle-to-particle links
+      // Particle-to-particle delicate links
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j];
         const dx = p.x - q.x;
@@ -116,17 +110,17 @@
 
         if (distSq < maxDistSq) {
           const ratio = 1 - Math.sqrt(distSq) / maxDist;
-          const alpha = ratio * 0.62;
+          const alpha = ratio * 0.28;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(122, 46, 70, ${alpha})`;
-          ctx.lineWidth = 1.45;
+          ctx.strokeStyle = `rgba(203, 112, 135, ${alpha})`;
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
       }
 
-      // Prominent mouse web lines + dynamic cursor repulsion
+      // Interactive pointer constellation links + smooth cursor repulsion
       if (mouse.x !== null && mouse.y !== null) {
         const mdx = p.x - mouse.x;
         const mdy = p.y - mouse.y;
@@ -135,34 +129,34 @@
         if (mdistSq < mouseRadiusSq) {
           const mdist = Math.sqrt(mdistSq) || 1;
           const ratio = 1 - mdist / mouse.radius;
-          const alpha = ratio * 0.92;
+          const alpha = ratio * 0.46;
 
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(92, 34, 52, ${alpha})`;
-          ctx.lineWidth = 1.9;
+          ctx.strokeStyle = `rgba(168, 88, 110, ${alpha})`;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
 
-          if (!prefersReducedMotion && mdist < 90) {
-            p.x += (mdx / mdist) * 1.45;
-            p.y += (mdy / mdist) * 1.45;
+          if (!prefersReducedMotion && mdist < 85) {
+            p.x += (mdx / mdist) * 1.25;
+            p.y += (mdy / mdist) * 1.25;
           }
         }
       }
     }
 
-    // Cursor anchor & outer ring
+    // Subtle cursor anchor & ring
     if (mouse.x !== null && mouse.y !== null) {
       ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, 4.8, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(92, 34, 52, 0.92)';
+      ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(168, 88, 110, 0.5)';
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, 15, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(203, 112, 135, 0.6)';
-      ctx.lineWidth = 1.6;
+      ctx.arc(mouse.x, mouse.y, 11, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(203, 112, 135, 0.32)';
+      ctx.lineWidth = 1.1;
       ctx.stroke();
     }
 
@@ -202,7 +196,7 @@
     ) {
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
-      ripples.push({ x: cx, y: cy, radius: 6, alpha: 0.75 });
+      ripples.push({ x: cx, y: cy, radius: 6, alpha: 0.4 });
     }
   });
 
