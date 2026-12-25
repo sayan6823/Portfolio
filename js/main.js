@@ -5,8 +5,32 @@
 (function initPortfolioApp() {
   const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scroll-progress');
+  const cursorGlow = document.getElementById('cursor-glow');
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
+
+  // 0. GPU-Composited Cursor Spotlight (RAF-throttled translate3d)
+  if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    let mouseX = -500;
+    let mouseY = -500;
+    let glowScheduled = false;
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouseX = e.clientX - 170;
+        mouseY = e.clientY - 170;
+        if (!glowScheduled) {
+          glowScheduled = true;
+          requestAnimationFrame(() => {
+            glowScheduled = false;
+            cursorGlow.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
 
   // 1. Throttled Scroll Progress & Active Section Scroll-Spy (RAF-guarded)
   const sections = Array.from(document.querySelectorAll('main section[id]'));

@@ -128,6 +128,21 @@ img, svg {
   will-change: transform;
 }
 
+/* Lightweight GPU-Composited Cursor Spotlight */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(203, 112, 135, 0.22) 0%, rgba(237, 190, 202, 0.1) 45%, transparent 72%);
+  transform: translate3d(-500px, -500px, 0);
+  z-index: 995;
+  will-change: transform;
+}
+
 /* ==========================================================================
    Navigation Bar
    ========================================================================== */
@@ -431,6 +446,7 @@ img, svg {
 }
 
 .glass-card:hover {
+  transform: translateY(-4px);
   border-color: var(--rose-deep);
   box-shadow: var(--shadow-hover);
 }
@@ -1085,7 +1101,7 @@ img, svg {
 }
 
 .project-card:hover {
-  transform: translateY(-8px) scale(1.015);
+  transform: translateY(-10px) scale(1.022);
   border-color: var(--rose-deep);
   box-shadow: var(--shadow-hover);
   z-index: 4;
@@ -1108,7 +1124,7 @@ img, svg {
 }
 
 .project-card:hover .project-visual-zoom {
-  transform: scale(1.1);
+  transform: scale(1.13);
 }
 
 .project-media-overlay {
