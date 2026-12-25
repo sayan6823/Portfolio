@@ -86,7 +86,7 @@
   }
 
   function getSlidesPerView() {
-    return window.innerWidth <= 880 ? 1 : 2;
+    return window.innerWidth <= 900 ? 1 : 2;
   }
 
   function getMaxIndex() {

@@ -290,6 +290,8 @@ img, svg {
   top: var(--nav-height);
   left: 0;
   width: 100%;
+  max-height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
   background: var(--cream-ivory);
   border-bottom: 1px solid var(--border-subtle);
   padding: 20px 24px 28px;
@@ -458,9 +460,22 @@ img, svg {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 54px;
+}
+
+.hero-content,
+.hero-visual,
+.about-story,
+.pillars-grid,
+.timeline,
+.edu-stack,
+.pub-card,
+.cert-list,
+.contact-info-panel,
+.contact-form-card {
+  min-width: 0;
 }
 
 .hero-greeting {
@@ -1668,15 +1683,66 @@ img, svg {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Tablets & Mobile Phones)
    ========================================================================== */
+
+/* Disable sticky hover-zoom states on touchscreens */
+@media (hover: none) {
+  .project-card:hover {
+    transform: none;
+  }
+  .project-card:hover .project-visual-zoom {
+    transform: none;
+  }
+  .project-zoom-hint {
+    display: none;
+  }
+}
+
+/* Tablets Landscape & Small Laptops */
+@media (max-width: 1100px) {
+  .nav-link {
+    padding: 7px 11px;
+    font-size: 0.84rem;
+  }
+
+  .hero-grid {
+    gap: 36px;
+  }
+}
+
+/* Tablets Portrait (iPad / Android Tablets) */
 @media (max-width: 1024px) {
+  .section {
+    padding: 82px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 42px) 0 76px;
+  }
+
   .hero-grid,
   .about-grid,
   .exp-edu-grid,
   .pub-cert-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-typing-line {
+    justify-content: center;
+  }
+
+  .hero-cta {
+    justify-content: center;
   }
 
   .skills-grid {
@@ -1687,12 +1753,27 @@ img, svg {
     max-width: 480px;
   }
 
+  .pill-top-right {
+    top: -14px;
+    right: 8px;
+  }
+
   .pill-mid-right {
-    right: -10px;
+    right: 8px;
+  }
+
+  .pill-bottom-left {
+    bottom: -14px;
+    left: 8px;
+  }
+
+  .scroll-down-cue {
+    display: none;
   }
 }
 
-@media (max-width: 880px) {
+/* Tablet Portrait Navigation Drawer & Single-Slide Carousel */
+@media (max-width: 900px) {
   .nav-links,
   .nav-actions .btn-resume {
     display: none;
@@ -1707,19 +1788,14 @@ img, svg {
   }
 
   .projects-grid-view {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
-  .section {
-    padding: 72px 0;
-  }
-
-  .skills-grid,
-  .about-highlights,
-  .form-row {
-    grid-template-columns: 1fr;
+/* Large Phones & Small Tablets */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
   }
 
   .pill-top-right,
@@ -1728,7 +1804,160 @@ img, svg {
     display: none;
   }
 
-  .scroll-down-cue {
-    display: none;
+  .projects-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .view-switcher {
+    justify-content: center;
+  }
+
+  .view-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .carousel-controls-group {
+    justify-content: center;
+  }
+
+  .carousel-status {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 66px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .section-header {
+    margin-bottom: 34px;
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 28px) 0 54px;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  .hero-typing-line {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+    min-height: 3.4rem;
+  }
+
+  .hero-description {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .console-body {
+    padding: 15px;
+    font-size: 0.74rem;
+    line-height: 1.65;
+  }
+
+  .skills-grid,
+  .about-highlights,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-tab {
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+
+  .about-story,
+  .pub-card,
+  .contact-info-panel,
+  .contact-form-card {
+    padding: 22px;
+  }
+
+  .pillar-card {
+    padding: 18px;
+  }
+
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .timeline-item {
+    padding: 20px;
+  }
+
+  .timeline-dot {
+    left: -20px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .edu-card {
+    padding: 18px;
+  }
+
+  .project-media {
+    height: 185px;
+  }
+
+  .project-body {
+    padding: 18px;
+  }
+
+  .project-footer {
+    flex-wrap: wrap;
+  }
+
+  .cert-item {
+    flex-wrap: wrap;
+    padding: 16px 18px;
+  }
+
+  .modal-dialog {
+    padding: 20px;
+    border-radius: 18px;
+    max-height: 92vh;
+  }
+
+  .pipeline-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Compact Phones (320px - 420px) */
+@media (max-width: 420px) {
+  .hero-cta {
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .pipeline-steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
